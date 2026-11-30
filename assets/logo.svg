@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="ctxGrad" x1="28" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="cacheGrad" x1="28" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="hudPillGrad" x1="22" y1="84" x2="106" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Icon Squircle Base (with 10% safe margin) -->
+  <rect x="13" y="13" width="102" height="102" rx="24" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2.5"/>
+
+  <!-- Subtle Top Glass Highlight -->
+  <path d="M37 15.5H91C102 15.5 111 23 112 34C108 23.5 99 18 89 18H39C29 18 20 23.5 16 34C17 23 26 15.5 37 15.5Z" fill="#FFFFFF" fill-opacity="0.07"/>
+
+  <!-- Top Section: Mock Chat Input Box -->
+  <rect x="24" y="25" width="80" height="48" rx="12" fill="#1E293B" fill-opacity="0.7" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Context Window Meter inside Card -->
+  <circle cx="34" cy="39" r="3.5" fill="#38BDF8"/>
+  <rect x="42" y="36" width="52" height="6" rx="3" fill="#0F172A"/>
+  <rect x="42" y="36" width="34" height="6" rx="3" fill="url(#ctxGrad)"/>
+
+  <!-- Cache Hit Rate Meter inside Card -->
+  <circle cx="34" cy="55" r="3.5" fill="#34D399"/>
+  <rect x="42" y="52" width="52" height="6" rx="3" fill="#0F172A"/>
+  <rect x="42" y="52" width="47" height="6" rx="3" fill="url(#cacheGrad)"/>
+
+  <!-- Floating HUD Capsule Below Input Box -->
+  <rect x="20" y="82" width="88" height="22" rx="11" fill="url(#hudPillGrad)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- Live Status Dot inside HUD Capsule -->
+  <circle cx="31" cy="93" r="3.2" fill="#34D399"/>
+
+  <!-- Mini Progress Bars inside HUD Capsule -->
+  <rect x="39" y="90.5" width="22" height="5" rx="2.5" fill="url(#ctxGrad)"/>
+  <line x1="66" y1="88" x2="66" y2="98" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="71" y="90.5" width="24" height="5" rx="2.5" fill="url(#cacheGrad)"/>
+
+  <!-- 4-Point Sparkle Accent (✦) -->
+  <path d="M100 22L101.4 25.6L105 27L101.4 28.4L100 32L98.6 28.4L95 27L98.6 25.6L100 22Z" fill="#38BDF8"/>
+</svg>

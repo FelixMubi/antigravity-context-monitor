@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上下文与缓存监控</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-group">
+        <span class="dot" id="run-dot"></span>
+        <div>
+          <h1 class="title">上下文与缓存监控</h1>
+          <p class="subtitle" id="conv-title">正在读取当前对话…</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="model-badge" id="model-badge">--</span>
+      </div>
+    </header>
+
+    <!-- 核心双卡片：当前上下文占用 & 缓存命中率 -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">当前上下文占用</span>
+          <span class="metric-pct" id="ctx-pct">0.0%</span>
+        </div>
+        <div class="metric-main" id="ctx-tokens">0 / 1.05M</div>
+        <div class="progress-track">
+          <div class="progress-fill ctx-fill" id="ctx-bar" style="width: 0%"></div>
+        </div>
+        <div class="metric-sub" id="ctx-sub">新增输入 0 · 输出 0</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">当前轮缓存命中率</span>
+          <span class="metric-pct" id="cache-pct">—</span>
+        </div>
+        <div class="metric-main" id="cache-tokens">—</div>
+        <div class="progress-track">
+          <div class="progress-fill cache-fill" id="cache-bar" style="width: 0%"></div>
+        </div>
+        <div class="metric-sub" id="cache-sub">全会话累计命中率 0.0% (共 0 轮)</div>
+      </div>
+    </section>
+
+    <section class="panel-card" aria-labelledby="quota-title">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="quota-title">剩余额度</h2>
+          <p class="section-desc" id="quota-model">等待模型选择</p>
+        </div>
+        <span class="quota-status" id="quota-status">正在读取…</span>
+      </div>
+      <div class="quota-grid" id="quota-buckets"></div>
+    </section>
+
+    <!-- 桌面输入框下方常显悬浮条控制 -->
+    <section class="panel-card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">上下文状态栏</h2>
+          <p class="section-desc">Windows 默认嵌入模型选择器右侧空白处，保持单行。悬停可查看完整模型名和用量明细，空间不足时自动收缩。</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-hud" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-row">
+          <label class="control-label" for="preset-select">吸附位置预设</label>
+          <div class="control-right">
+            <select id="preset-select" class="select">
+              <option value="bottom-input">输入工具栏空白处（推荐）</option>
+              <option value="bottom-left">窗口底部偏左</option>
+              <option value="bottom-right">窗口底部偏右</option>
+              <option value="top-center">窗口顶部标题栏下方</option>
+            </select>
+            <button type="button" id="btn-reset-offset" class="btn-secondary">复位拖拽偏移</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label class="control-label">显示模式与层级</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="toggle-locked" />
+              <span>固定锁定位置（禁止拖拽，也可点悬浮条右侧小锁切换）</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="toggle-compact" />
+              <span>精简胶囊模式（仅显示核心双指标）</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="toggle-topmost" />
+              <span>切换到其他软件时依然置顶显示</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label class="control-label" for="follow-select">监控目标会话</label>
+          <div class="control-right">
+            <select id="follow-select" class="select">
+              <option value="auto">自动跟随当前活跃对话（推荐）</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 各会话上下文占用与缓存命中率 -->
+    <section class="panel-card">
+      <div class="section-header">
+        <h2 class="section-title">会话用量明细</h2>
+        <span class="conversation-count" id="conversation-count">共 0 个会话</span>
+      </div>
+      <div class="table-wrap">
+        <table class="conversations-table" aria-label="各会话上下文占用与缓存命中率">
+          <thead>
+            <tr>
+              <th scope="col">会话 / 模型</th>
+              <th scope="col">上下文占用</th>
+              <th scope="col">最近一轮缓存命中率</th>
+              <th scope="col">累计缓存命中率</th>
+            </tr>
+          </thead>
+          <tbody id="conversations-tbody">
+            <tr>
+              <td colspan="4" class="empty-cell">暂无会话用量记录</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

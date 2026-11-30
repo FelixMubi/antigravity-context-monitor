@@ -1,0 +1,7 @@
+{
+  "name": "context-monitor",
+  "displayName": "上下文与缓存监控",
+  "description": "实时显示上下文占用、缓存命中率和当前模型剩余额度，提供单行桌面状态栏与各会话用量明细。",
+  "version": "1.2.0",
+  "logo": "assets/logo.svg"
+}

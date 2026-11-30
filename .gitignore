@@ -1,0 +1,9 @@
+.DS_Store
+.runtime/
+.tmp/
+.backups/
+.hud-build.*/
+bin/
+node_modules/
+sidecars/context_panel/monitor-path.json
+*.log

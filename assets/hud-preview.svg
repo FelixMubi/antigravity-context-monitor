@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 270" width="860" height="270" fill="none">
+  <defs>
+    <linearGradient id="ctxBarL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="cacheBarL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="ctxBarD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="cacheBarD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="softShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Split: Top Light Theme Preview, Bottom Dark Theme Preview -->
+  <rect x="0" y="0" width="860" height="145" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="0" y="155" width="860" height="115" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- ================= LIGHT THEME PREVIEW ================= -->
+  <text x="24" y="26" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600">浅色主题 (Light Mode) · 自动吸附在对话输入框正下方并跟随分屏宽度</text>
+
+  <!-- Simulated Antigravity Input Box -->
+  <rect x="70" y="38" width="720" height="54" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#softShadow)"/>
+  <text x="88" y="61" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="13">Ask Antigravity anything, @ to mention, / for commands…</text>
+  <rect x="86" y="72" width="128" height="14" rx="4" fill="#E2E8F0" fill-opacity="0.7"/>
+  <text x="92" y="82.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10" font-weight="500">Gemini 4 Argon (Medium)</text>
+  <circle cx="768" cy="76" r="10" fill="#0F172A"/>
+  <path d="M768 71V81M768 71L764 75M768 71L772 75" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Floating HUD Capsule (Light Theme) -->
+  <rect x="105" y="101" width="650" height="28" rx="14" fill="#F6F8FB" stroke="#B8C7DC" stroke-width="1.2"/>
+  <circle cx="122" cy="115" r="3.8" fill="#10B981"/>
+  <text x="133" y="119" fill="#5B6E84" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11.5" font-weight="500">上下文</text>
+  <rect x="174" y="112.5" width="44" height="5" rx="2.5" fill="#D1DBE8"/>
+  <rect x="174" y="112.5" width="14" height="5" rx="2.5" fill="url(#ctxBarL)"/>
+  <text x="225" y="119" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">254.5k / 1.05M (24.3%)</text>
+
+  <text x="374" y="119" fill="#CBD5E1" font-family="sans-serif" font-size="11">│</text>
+
+  <text x="386" y="119" fill="#5B6E84" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11.5" font-weight="500">缓存命中</text>
+  <rect x="438" y="112.5" width="40" height="5" rx="2.5" fill="#D1DBE8"/>
+  <rect x="438" y="112.5" width="39" height="5" rx="2.5" fill="url(#cacheBarL)"/>
+  <text x="485" y="119" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">99.1% (252.2k)</text>
+
+  <text x="582" y="119" fill="#CBD5E1" font-family="sans-serif" font-size="11">│</text>
+  <text x="594" y="119" fill="#5B6E84" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11">新增 2.3k · 输出 135 · 累计 94%</text>
+  <text x="735" y="119" fill="#D97706" font-family="sans-serif" font-size="11">🔒</text>
+
+  <!-- ================= DARK THEME PREVIEW ================= -->
+  <text x="24" y="182" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600">深色主题 (Dark Mode) · 支持自由拖拽、双击复位与右侧小锁一键固定</text>
+
+  <!-- Floating HUD Capsule (Dark Theme) -->
+  <rect x="105" y="205" width="650" height="28" rx="14" fill="#1C2433" stroke="#475974" stroke-width="1.2"/>
+  <circle cx="122" cy="219" r="3.8" fill="#34D399"/>
+  <text x="133" y="223" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11.5" font-weight="500">上下文</text>
+  <rect x="174" y="216.5" width="44" height="5" rx="2.5" fill="#334155"/>
+  <rect x="174" y="216.5" width="14" height="5" rx="2.5" fill="url(#ctxBarD)"/>
+  <text x="225" y="223" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">254.5k / 1.05M (24.3%)</text>
+
+  <text x="374" y="223" fill="#334155" font-family="sans-serif" font-size="11">│</text>
+
+  <text x="386" y="223" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11.5" font-weight="500">缓存命中</text>
+  <rect x="438" y="216.5" width="40" height="5" rx="2.5" fill="#334155"/>
+  <rect x="438" y="216.5" width="39" height="5" rx="2.5" fill="url(#cacheBarD)"/>
+  <text x="485" y="223" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">99.1% (252.2k)</text>
+
+  <text x="582" y="223" fill="#334155" font-family="sans-serif" font-size="11">│</text>
+  <text x="594" y="223" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif" font-size="11">新增 2.3k · 输出 135 · 累计 94%</text>
+  <text x="735" y="223" fill="#FBBF24" font-family="sans-serif" font-size="11">🔒</text>
+</svg>
