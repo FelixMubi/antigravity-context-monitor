@@ -5,7 +5,7 @@
 <h1 align="center">Antigravity Context &amp; Cache Monitor</h1>
 
 <p align="center">实时查看当前会话的上下文占用、缓存命中率与所选模型剩余额度。</p>
-<p align="center">Native HUD and conversation usage dashboard for Antigravity on Windows and macOS.</p>
+<p align="center">Native context window, prompt cache &amp; model quota HUD for Antigravity on Windows and macOS.</p>
 
 <p align="center">
   <a href="GUIDE.md#安装与更新参数"><img src="https://img.shields.io/badge/Windows-10%201703%2B%20%2F%2011-0078D4?style=flat-square" alt="Windows 10 1703+ / 11"></a>
@@ -19,7 +19,8 @@
   <a href="#快速安装">快速安装</a> ·
   <a href="#界面预览">界面预览</a> ·
   <a href="GUIDE.md">指标与使用指南</a> ·
-  <a href="VALIDATION.md">开发与验证</a>
+  <a href="VALIDATION.md">开发与验证</a> ·
+  <a href="https://github.com/FelixMubi/antigravity-context-monitor/issues">问题反馈</a>
 </p>
 
 **Antigravity 上下文与缓存监控**（`context-monitor`）在对话窗口旁提供原生桌面状态栏，并在侧边栏汇总各会话用量明细。Windows 使用工具栏单行状态栏，macOS 使用输入框下方胶囊悬浮条。
@@ -46,11 +47,24 @@ Windows 状态栏默认嵌入模型选择器右侧空白处（高 24px、最宽 
 
 ## 快速安装
 
+### 交给本地 AI 安装
+
+将下面这段提示发给可操作本机终端的 AI 编码助手：
+
+```text
+请将 https://github.com/FelixMubi/antigravity-context-monitor
+安装到我这台电脑的 Antigravity 中。
+先阅读 README.md 与 GUIDE.md，检查 Node.js 22+ 与系统编译环境，
+执行对应平台的安装脚本，完成后引导我在 Customizations → Installed 中启用“上下文与缓存监控”。
+```
+
 ### Windows 安装
 
-下载或解压源码后，在项目根目录打开 PowerShell 运行：
+克隆或解压源码后，在项目根目录打开 PowerShell 运行：
 
 ```powershell
+git clone https://github.com/FelixMubi/antigravity-context-monitor.git
+cd antigravity-context-monitor
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
@@ -58,13 +72,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 ### macOS 安装
 
-下载或解压源码后，在项目根目录运行：
+在终端中克隆源码并运行安装脚本：
 
 ```bash
+git clone https://github.com/FelixMubi/antigravity-context-monitor.git
+cd antigravity-context-monitor
 zsh install.sh
 ```
 
-脚本会本地编译签名 macOS 悬浮条并安装到 `~/.gemini/config/plugins/context-monitor`。环境检查、安装预览与自定义目录参数见[安装与更新参数](GUIDE.md#安装与更新参数)。
+脚本会本地编译签名 macOS 悬浮条并安装到 `~/.gemini/config/plugins/context-monitor`。环境预检、安装预览与自定义目录参数见[安装与更新参数](GUIDE.md#安装与更新参数)。
 
 ### 首次使用
 
@@ -101,7 +117,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_hud_helper.p
 node --test tests/windows-port.test.mjs tests/usage.test.mjs
 ```
 
-macOS 构建与语法检查命令见[开发、架构与验证记录](VALIDATION.md)。欢迎通过 Issue 反馈可复现的问题，提交时请附上插件版本、系统版本、Antigravity 版本与复现步骤。[Antigravity Plugins](https://antigravity.google/docs/plugins/) · [Antigravity Sidecars](https://antigravity.google/docs/sidecars/)
+macOS 构建与语法检查命令见[开发、架构与验证记录](VALIDATION.md)。欢迎通过 [Issue](https://github.com/FelixMubi/antigravity-context-monitor/issues) 反馈可复现的问题，提交时请附上插件版本、系统版本、Antigravity 版本与复现步骤。[Antigravity Plugins](https://antigravity.google/docs/plugins/) · [Antigravity Sidecars](https://antigravity.google/docs/sidecars/)
 
 ## 许可证
 

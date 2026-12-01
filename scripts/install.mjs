@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { resolveHudExecutable } from '../sidecars/context_panel/platform.mjs';
 
 const SOURCE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const ASSETS = ['plugin.json', 'README.md', 'LICENSE', 'assets', 'sidecars'];
+const ASSETS = ['plugin.json', 'README.md', 'GUIDE.md', 'VALIDATION.md', 'LICENSE', 'assets', 'sidecars'];
 
 function parseArgs(argv) {
   const options = {
